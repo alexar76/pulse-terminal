@@ -26,11 +26,6 @@ export function detectLocale(): Locale {
   if (typeof window === 'undefined') return 'en';
   const stored = window.localStorage.getItem(STORAGE_KEY);
   if (stored === 'ru' || stored === 'es' || stored === 'en' || stored === 'fr' || stored === 'zh') return stored;
-  const nav = typeof navigator !== 'undefined' ? navigator.language.toLowerCase() : '';
-  if (nav.startsWith('ru')) return 'ru';
-  if (nav.startsWith('es')) return 'es';
-  if (nav.startsWith('fr')) return 'fr';
-  if (nav.startsWith('zh')) return 'zh';
   return 'en';
 }
 
