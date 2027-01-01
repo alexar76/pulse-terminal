@@ -14,6 +14,11 @@ export function fmtPct(n: number): string {
   return `${sign}${n.toFixed(2)}%`;
 }
 
+/** A share from 0 to 1 as whole percent; an unmeasured one is a dash, not a number. */
+export function fmtShare(n: number | null | undefined): string {
+  return n == null ? '—' : `${Math.round(n * 100)}%`;
+}
+
 export function fmtNum(n: number, digits = 2): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
@@ -27,14 +32,14 @@ export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
 }
 
-export function Gauge({ value, label }: { value: number; label: string }) {
-  const pct = Math.round(Math.min(1, Math.max(0, value)) * 100);
+export function Gauge({ value, label }: { value: number | null; label: string }) {
+  const pct = Math.round(Math.min(1, Math.max(0, value ?? 0)) * 100);
   const hue = pct >= 70 ? 152 : pct >= 45 ? 45 : 350;
   return (
     <div className="space-y-1">
       <div className="flex justify-between text-[10px] uppercase tracking-wider text-slate-500">
         <span>{label}</span>
-        <span className="font-mono text-slate-300">{pct}%</span>
+        <span className="font-mono text-slate-300">{value == null ? '—' : `${pct}%`}</span>
       </div>
       <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
         <div

@@ -1,7 +1,7 @@
 import type { EcosystemContour } from '../lib/contour';
 import type { Listing } from '../lib/types';
 import { useT } from '../i18n';
-import { Sparkline, cls, fmtNum, fmtUsd, shortId } from '../lib/ui';
+import { Sparkline, cls, fmtNum, fmtShare, fmtUsd, shortId } from '../lib/ui';
 
 type Props = {
   listings: Listing[];
@@ -79,7 +79,7 @@ export function ListingsTable({ listings, historyFor, contour, selectedId, onSel
                     <IvBadge iv={row.implied_volatility} />
                   </td>
                   <td className="py-3 pr-4 font-mono text-slate-300">
-                    {Math.round(row.avg_trust_score * 100)}%
+                    {fmtShare(row.avg_trust_score)}
                   </td>
                   <td className="hidden py-3 pr-4 lg:table-cell">
                     <AuditCell audit={row.proof_of_audit} />
@@ -141,7 +141,7 @@ function ListingCard({
         <AuditCell audit={row.proof_of_audit} />
         <RouteBadge route={row.liquidity_route} />
         <span className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
-          {t('listings.trust', { pct: Math.round(row.avg_trust_score * 100) })}
+          {t('listings.trust', { pct: fmtShare(row.avg_trust_score) })}
         </span>
         <span className="font-mono text-[10px] text-slate-400">
           {t('listings.idx', { value: fmtNum(row.index_level, 1) })}

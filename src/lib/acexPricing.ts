@@ -27,8 +27,3 @@ export function impliedVolatility(successRate: number, trust: number): number {
   const t = clamp(trust, 0, 1);
   return Math.round(clamp(0.15 + (1 - s) * 2 + (1 - t) * 0.5, 0, 0.85) * 1e4) / 1e4;
 }
-
-/** Same heuristic as factory pricing snapshot indices */
-export function change24hPct(trust: number): number {
-  return Math.round((trust - 0.85) * 10 * 100) / 100;
-}

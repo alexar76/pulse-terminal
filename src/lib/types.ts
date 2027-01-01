@@ -42,8 +42,9 @@ export type Listing = {
   index_level: number;
   implied_volatility: number;
   avg_price_per_call_usd: number;
-  avg_success_rate_30d: number;
-  avg_trust_score: number;
+  /** Null where no capability of the listing has a recorded figure. */
+  avg_success_rate_30d: number | null;
+  avg_trust_score: number | null;
   liquidity_route: string;
   /** Provenance of share_price_usd / index_level / NAV figures on this listing. */
   pricing_source: PricingSource;
@@ -60,8 +61,9 @@ export type CapIndex = {
   index_id: string;
   listing_id: string;
   level: number;
-  change_24h_pct: number;
-  /** Provenance of level / change_24h_pct figures on this index. */
+  /** Null until a price history is kept; there is nothing to compare with. */
+  change_24h_pct: number | null;
+  /** Provenance of the level figure on this index. */
   pricing_source: PricingSource;
   components: IndexComponent[];
 };
@@ -84,7 +86,8 @@ export type PricingSnapshot = {
     enabled: boolean;
     chains: string[];
     series_template: Record<string, unknown>;
-    open_series_count: number;
+    /** Null: nothing counts CapSense series yet. */
+    open_series_count: number | null;
   };
   proof_of_audit?: {
     protocol_version: string;

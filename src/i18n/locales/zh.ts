@@ -55,7 +55,7 @@ export const zh: LocaleMessages = {
     caps: '{count} caps',
     capabilities: '{count} capabilities',
     capShareNav: 'CapShare NAV',
-    trust: 'trust {pct}%',
+    trust: 'trust {pct}',
     idx: 'idx {value}',
     details: '详情 →',
     colListing: '挂牌',

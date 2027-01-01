@@ -1,5 +1,4 @@
 import {
-  change24hPct,
   indexLevel,
   impliedVolatility,
   sharePriceUsd,
@@ -9,7 +8,7 @@ import type { CapIndex, Listing, PricingSnapshot, PricingSource } from './types'
 
 /**
  * UNI/universe pricing is derived entirely from Alien Monitor graph heuristics:
- * there is no real IPO/market overlay feeding these NAV/price/24h-change figures.
+ * there is no real IPO/market overlay feeding these NAV/price figures.
  * Every object produced by this module is therefore flagged `synthetic` so the
  * terminal never presents heuristic numbers as observed market data. Switch to
  * `'ipo_overlay'` here (and at the relevant call sites) once a real overlay is wired in.
@@ -99,7 +98,7 @@ function listingToIndex(listing: Listing): CapIndex {
     index_id: `uni-revenue:${listing.listing_id}`,
     listing_id: listing.listing_id,
     level: listing.index_level,
-    change_24h_pct: change24hPct(listing.avg_trust_score),
+    change_24h_pct: null,
     pricing_source: listing.pricing_source,
     components: [
       {
@@ -177,7 +176,7 @@ export async function fetchUniversePricing(): Promise<PricingSnapshot> {
       enabled: true,
       chains: ['evm', 'solana'],
       series_template: { phase },
-      open_series_count: listings.length,
+      open_series_count: null,
     },
     pulse_terminal: {
       refresh_ms: 5000,

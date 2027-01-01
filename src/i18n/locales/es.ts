@@ -55,7 +55,7 @@ export const es: LocaleMessages = {
     caps: '{count} caps',
     capabilities: '{count} capabilities',
     capShareNav: 'CapShare NAV',
-    trust: 'trust {pct}%',
+    trust: 'trust {pct}',
     idx: 'idx {value}',
     details: 'Detalles →',
     colListing: 'Listing',

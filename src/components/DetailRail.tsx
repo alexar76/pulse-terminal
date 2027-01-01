@@ -1,7 +1,7 @@
 import type { EcosystemContour } from '../lib/contour';
 import type { CapIndex, Listing, ProofOfAudit, PricingSnapshot } from '../lib/types';
 import { useT } from '../i18n';
-import { Gauge, Panel, Sparkline, cls, fmtNum, fmtUsd } from '../lib/ui';
+import { Gauge, Panel, Sparkline, cls, fmtNum, fmtPct, fmtShare, fmtUsd } from '../lib/ui';
 
 type Props = {
   listing: Listing | null;
@@ -48,7 +48,7 @@ export function DetailRail({ listing, index, history, contour, capsense, liquidi
           <Metric label={t('detail.pricePerCall')} value={fmtUsd(listing.avg_price_per_call_usd, 4)} />
           <Metric
             label={t('detail.success30d')}
-            value={`${Math.round(listing.avg_success_rate_30d * 100)}%`}
+            value={fmtShare(listing.avg_success_rate_30d)}
           />
         </div>
         <div className="mt-4 space-y-3">
@@ -75,11 +75,11 @@ export function DetailRail({ listing, index, history, contour, capsense, liquidi
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-right font-mono text-xs text-slate-500">
-            {t('detail.change24h', {
-              value: `${index.change_24h_pct >= 0 ? '+' : ''}${index.change_24h_pct.toFixed(2)}%`,
-            })}
-          </p>
+          {index.change_24h_pct != null && (
+            <p className="mt-3 text-right font-mono text-xs text-slate-500">
+              {t('detail.change24h', { value: fmtPct(index.change_24h_pct) })}
+            </p>
+          )}
         </Panel>
       )}
 
@@ -87,7 +87,7 @@ export function DetailRail({ listing, index, history, contour, capsense, liquidi
         <Panel title={t('detail.capsenseTitle')} subtitle={t('detail.capsenseSub')}>
           <div className="flex items-center justify-between text-sm">
             <span className="text-slate-400">{t('detail.openSeries')}</span>
-            <span className="font-mono text-pulse-gold">{capsense.open_series_count}</span>
+            <span className="font-mono text-pulse-gold">{capsense.open_series_count ?? '—'}</span>
           </div>
           <p className="mt-2 text-xs text-slate-500">
             {t('detail.capsenseHint', { days: expiryDays })}

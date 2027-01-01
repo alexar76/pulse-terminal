@@ -22,7 +22,7 @@ export function TickerStrip({
     <div className="relative overflow-hidden border-b border-pulse-border bg-black/50 py-2">
       <div className="animate-ticker flex w-max gap-8 whitespace-nowrap px-4">
         {items.map((idx, i) => {
-          const up = idx.change_24h_pct >= 0;
+          const change = idx.change_24h_pct;
           return (
             <div key={`${idx.index_id}-${i}`} className="flex items-center gap-3 font-mono text-xs">
               <span className="text-slate-400">
@@ -32,7 +32,9 @@ export function TickerStrip({
                 )}
               </span>
               <span className="text-white">{fmtNum(idx.level, 1)}</span>
-              <span className={up ? 'text-pulse-mint' : 'text-pulse-rose'}>{fmtPct(idx.change_24h_pct)}</span>
+              {change != null && (
+                <span className={change >= 0 ? 'text-pulse-mint' : 'text-pulse-rose'}>{fmtPct(change)}</span>
+              )}
             </div>
           );
         })}
